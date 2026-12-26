@@ -1,6 +1,6 @@
 name: Make Dhoond Ke Dikhao video
 on:
-  schedule: [{cron: '25 2 * * *'}, {cron: '55 5 * * *'}]   # second run only works if the first one failed
+  schedule: [{cron: '25 2 * * *'}, {cron: '55 5 * * *'}, {cron: '25 18 * * *'}]   # plan.py skips the run when the reserve is full
   workflow_dispatch:
     inputs: {number: {description: 'Story number (empty = next one)', required: false, default: ''}}
 permissions: {contents: write}
@@ -12,6 +12,7 @@ jobs:
     env: {GH_TOKEN: '${{ github.token }}'}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}   # a run that waited in the queue must see the newest list
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
       - id: p
