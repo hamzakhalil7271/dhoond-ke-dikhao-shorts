@@ -3,13 +3,13 @@ on:
   schedule: [{cron: '25 2 * * *'}, {cron: '55 5 * * *'}, {cron: '25 18 * * *'}]   # plan.py skips the run when the reserve is full
   workflow_dispatch:
     inputs: {number: {description: 'Story number (empty = next one)', required: false, default: ''}}
-permissions: {contents: write}
+permissions: {contents: read}
 concurrency: {group: repo-writes, cancel-in-progress: false}
 jobs:
-  make:
+  voice:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    env: {GH_TOKEN: '${{ github.token }}'}
+    timeout-minutes: 15
+    outputs: {n: '${{ steps.p.outputs.n }}'}
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}   # a run that waited in the queue must see the newest list
@@ -20,11 +20,47 @@ jobs:
         run: python plan.py
       - if: steps.p.outputs.n != ''
         env: {N: '${{ steps.p.outputs.n }}'}
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg >/dev/null; pip install -q edge-tts==7.4.2 aiohttp==3.14.5 numpy==2.5.5; npm i --silent
-          ./make.sh "$N" | tee make.log; test "${PIPESTATUS[0]}" = 0; ID=$(tail -1 make.log)
+        run: pip install -q edge-tts==7.4.2 aiohttp==3.14.5; bash make.sh "$N" voice
+      - if: steps.p.outputs.n != ''
+        uses: actions/upload-artifact@v4
+        with: {name: voice, path: w, retention-days: 1}
+  frames:   # drawing without a graphics card is slow, so 12 computers share it
+    needs: voice
+    if: needs.voice.outputs.n != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: {matrix: {k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}
+    env: {N: '${{ needs.voice.outputs.n }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: w}
+      - run: npm i --silent; bash make.sh "$N" frames ${{ matrix.k }} 12
+      - uses: actions/upload-artifact@v4
+        with: {name: 'frames-${{ matrix.k }}', path: 'w/${{ needs.voice.outputs.n }}/f', retention-days: 1, compression-level: 0}
+  finish:
+    needs: [voice, frames]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: {contents: write}
+    env: {GH_TOKEN: '${{ github.token }}', N: '${{ needs.voice.outputs.n }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: w}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'frames-*', merge-multiple: true, path: 'w/${{ needs.voice.outputs.n }}/f'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg >/dev/null; pip install -q numpy==2.5.5
+          bash make.sh "$N" finish | tee make.log; ID=$(tail -1 make.log)
+          ffprobe -v error -show_entries stream=codec_type,width,height,duration -of csv=p=0 "$ID.mp4"
           python release_json.py "$ID" "${{ github.repository }}"
           gh release delete "$ID" -y --cleanup-tag 2>/dev/null || true
           gh release create "$ID" "$ID.mp4" "$ID-cover.jpg" -t "$ID" -n "Dhoond Ke Dikhao"
           git config user.name dkd-bot; git config user.email dkd-bot@users.noreply.github.com
           git add ready; git commit -qm "Ready: $ID"; for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 7; done; exit 1
+        shell: bash
