@@ -1,0 +1,193 @@
+"""Story ideas. Each one is a different little story: who hides, from whom, why, what the last scene pays off.
+hook / why / mid / end lines are 'urdu|roman' with the same number of words. {0} = place in Urdu, {1} = place in Roman; *word = yellow caption."""
+# seekers: urdu, urdu oblique plural, roman, roman oblique plural, clothes
+SEEK={
+'fauji':('فوجی','فوجیوں','fauji','faujiyon',dict(shirt='#5c6b3c',pants='#4b5733',helmet='#46522f',vest='#3b4529')),
+'daku':('ڈاکو','ڈاکوؤں','daku','dakuon',dict(shirt='#7a1f1f',pants='#25211f',helmet='#1a1716',vest='#3a2a20')),
+'sipahi':('سپاہی','سپاہیوں','sipahi','sipahiyon',dict(shirt='#a8322a',pants='#ddd2b8',helmet='#c9a23a',vest='#8c6f22')),
+'pehredar':('پہرےدار','پہرےداروں','pehredar','pehredaron',dict(shirt='#2f4f86',pants='#1c2a45',helmet='#16213a',vest='#223a66')),
+'shikari':('شکاری','شکاریوں','shikari','shikariyon',dict(shirt='#b5702c',pants='#5b4630',helmet='#6b4a26',vest='#d9742a')),
+'jasoos':('جاسوس','جاسوسوں','jasoos','jasooson',dict(shirt='#3a3f4a',pants='#1d2027',helmet='#14161b',vest='#23262e')),
+'robot':('روبوٹ','روبوٹوں','robot','roboton',dict(shirt='#9aa6b2',pants='#5d6873',helmet='#c4ccd4',vest='#3f7fae',skin='#b9c2cb'))}
+P=[]
+def add(id,seek,places,title,hook,why,mid,end,cap): P.append(dict(id=id,seek=seek,places=places.split(),title=title,hook=hook,why=why,mid=mid,end=end,cap=cap))
+add('jeet','fauji','barf bhoosa lakdi','100 Fauji Vs 1 Larka: Subah Tak Kaun Jeetega? 🪖',
+'سو فوجی ایک طرف، اور تم اکیلے {0} میں۔|*sau fauji aik taraf, aur tum *akele {1} mein.',
+'سورج نکلنے تک چھپے رہے، تو گاؤں کا میدان بچوں کو مل جائے گا۔|*sooraj nikalne tak chhupay rahay, to gaon ka *maidan bachon ko mil jaye ga.',
+'باہر بچے دعا کر رہے ہیں، کہ تم پکڑے نہ جاؤ۔|bahar *bachay dua kar rahay hain, ke tum *pakray na jao.',
+'میدان بچوں کا ہو گیا! بتاؤ، وہاں پہلا میچ کس کا ہوگا؟|*maidan bachon ka ho gaya! batao, wahan pehla *match kis ka hoga?',
+'Aik raat, aik shart, aur gaon ke bachon ka maidan.')
+add('khazana','daku','ret pathar koyla','Dakuon Ka Naqsha Mere Paas Hai! 🗺️😱',
+'خزانے کا نقشہ تمہاری جیب میں ہے، اور ڈاکو پیچھے لگے ہیں۔|*khazanay ka naqsha tumhari jaib mein hai, aur *daku peechay lagay hain.',
+'تم {0} میں گھس گئے، کیونکہ نقشہ گیا تو گاؤں کا کنواں بھی گیا۔|tum {1} mein *ghus gaye, kyunke naqsha gaya to gaon ka *kunwan bhi gaya.',
+'نقشہ غور سے دیکھا، نشان تو بالکل تمہارے نیچے لگا ہے!|*naqsha ghaur se dekha, nishan to bilkul *tumhare neechay laga hai!',
+'خزانہ سونا نہیں، پانی کا پرانا کنواں تھا! تم ہوتے تو کیا کرتے؟|khazana sona nahi, *paani ka purana kunwan tha! tum hotay to kya *kartay?',
+'Naqsha, dakuon ka peecha, aur khazanay ka anokha raaz.')
+add('bakra','daku','bhoosa patte kapas','Eid Ka Bakra Bachane Ke Liye Chhup Gaya! 🐐',
+'ڈاکو عید کے بکرے چرانے آئے ہیں، اور چابی تمہارے پاس ہے۔|daku *eid ke bakray churanay aaye hain, aur *chaabi tumhare paas hai.',
+'تم چابی لے کر {0} میں چھپ جاتے ہو، صبح تک باڑا بند رہنا چاہیے۔|tum chaabi le kar {1} mein *chhup jatay ho, subah tak baara *band rehna chahiye.',
+'باہر بکرا زور سے بولا، جیسے کہہ رہا ہو، ہلنا مت!|bahar *bakra zor se bola, jaise keh raha ho, *hilna mat!',
+'سب بکرے سلامت! اپنے بکرے کا نام کیا رکھو گے؟|sab bakray *salamat! apne bakray ka *naam kya rakho gay?',
+'Eid se aik raat pehle, bakron ki chaabi aur bohat saray daku.')
+add('robot-ghar','robot','lakdi koyla pathar','Robot Ne Shehar Par Qabza Kar Liya! 🤖',
+'روبوٹ پورے شہر پر قبضہ کر چکے ہیں، صرف تم باقی ہو۔|*robot pooray shehar par qabza kar chukay hain, sirf *tum baqi ho.',
+'ان کو بند کرنے والا بٹن تمہارے پاس ہے، مگر وہ صبح ہی چلے گا۔|un ko band karne wala *button tumhare paas hai, magar woh *subah hi chalay ga.',
+'بٹن کی لال بتی جل گئی، بس چند گھنٹے اور۔|button ki *laal batti jal gayi, bas *chand ghantay aur.',
+'بٹن دبا، اور سارے روبوٹ ناچنے لگے! تم ان سے کیا کام کرواتے؟|button daba, aur saray robot *nachnay lagay! tum un se kya *kaam karwatay?',
+'Saray robot peechay, aur aakhri button sirf aik larkay ke paas.')
+add('shehzada','sipahi','pathar ret barf','Badshah Ke Sipahi Mujhe Kyun Dhoond Rahe Hain? 👑',
+'بادشاہ کے سپاہی پورے ملک میں صرف تمہیں ڈھونڈ رہے ہیں۔|badshah ke *sipahi pooray mulk mein sirf *tumhein dhoond rahay hain.',
+'تم {0} میں چھپے ہو، کیونکہ تمہیں لگتا ہے سزا ملے گی۔|tum {1} mein chhupay ho, kyunke tumhein lagta hai *saza milay gi.',
+'ایک سپاہی بولا، خط پڑھا کسی نے؟ تمہیں کچھ شک ہوا۔|aik sipahi bola, *khat parha kisi ne? tumhein kuch *shak hua.',
+'خط میں لکھا تھا، انعام لے جاؤ! پہلے پوچھ لیتے تو کیا ہوتا؟|khat mein likha tha, *inaam le jao! pehle *pooch letay to kya hota?',
+'Poora mulk peechay tha, aur wajah kuch aur hi nikli.')
+add('khargosh','shikari','barf patte bhoosa','Aik Khargosh Ke Liye Sab Se Lar Gaya 🐇',
+'شکاری ایک ننھے خرگوش کے پیچھے ہیں، اور وہ تمہاری گود میں ہے۔|*shikari aik nannhay khargosh ke peechay hain, aur woh *tumhari goud mein hai.',
+'تم اسے لے کر {0} میں چھپ گئے، صبح جنگل والے آ جائیں گے۔|tum usay le kar {1} mein *chhup gaye, subah *jungle walay aa jayen gay.',
+'خرگوش تمہاری جیب میں سو گیا، اب ہلنا بھی منع ہے۔|khargosh tumhari *jaib mein so gaya, ab *hilna bhi mana hai.',
+'خرگوش اپنے گھر پہنچ گیا! تم اس کا نام کیا رکھتے؟|khargosh apne *ghar pohanch gaya! tum us ka *naam kya rakhtay?',
+'Aik nannha khargosh, bohat saray shikari, aur aik lambi raat.')
+add('museum','pehredar','pathar lakdi koyla','Museum Ke Pehredar Aur Main Raat Bhar 🏺',
+'تم عجائب گھر میں رہ گئے، اور پہرےدار تمہیں چور سمجھ بیٹھے ہیں۔|tum *ajaib ghar mein reh gaye, aur pehredar tumhein *chor samajh baithay hain.',
+'اصل چور کی تصویر تمہارے کیمرے میں ہے، بس صبح تک {0} میں بچنا ہے۔|asal chor ki *tasveer tumhare camera mein hai, bas subah tak {1} mein *bachna hai.',
+'تصویر بڑی کی، چور کے ہاتھ میں تو لال گھڑی ہے۔|tasveer *bari ki, chor ke haath mein to *laal gharri hai.',
+'لال گھڑی والا پہرےدار ہی چور نکلا! کیا تم نے پہچان لیا تھا؟|*laal gharri wala pehredar hi chor nikla! kya tum ne *pehchan liya tha?',
+'Asal chor ki tasveer camera mein, aur sab ghalat aadmi ke peechay.')
+add('cricket','fauji','kapas bhoosa patte','Chhakka Mara Aur Fauji Peeche Par Gaye! 🏏',
+'تمہارا چھکا سیدھا فوجیوں کے کیمپ کی کھڑکی میں جا لگا۔|tumhara *chhakka seedha faujiyon ke camp ki *khirki mein ja laga.',
+'اب گیند ان کے پاس ہے، اور تم {0} میں سانس روکے بیٹھے ہو۔|ab *gaind un ke paas hai, aur tum {1} mein *saans rokay baithay ho.',
+'باہر آواز آئی، اتنا لمبا چھکا آج تک نہیں دیکھا۔|bahar awaaz aayi, itna *lamba chhakka aaj tak *nahi dekha.',
+'وہ تو تمہیں اپنی ٹیم میں لینے آئے تھے! تمہارا سب سے لمبا چھکا کتنا تھا؟|woh to tumhein apni *team mein lene aaye thay! tumhara sab se *lamba chhakka kitna tha?',
+'Aik chhakka, aik tooti khirki, aur poora camp peechay.')
+add('rocket','jasoos','koyla ret pathar','Mera Rocket Jasooson Ko Chahiye! 🚀',
+'تم نے گھر میں راکٹ بنایا، اور جاسوس اسے چرانا چاہتے ہیں۔|tum ne ghar mein *rocket banaya, aur *jasoos usay churana chahtay hain.',
+'راکٹ {0} میں چھپا ہے، اور اڑان کا وقت صبح کا ہے۔|rocket {1} mein *chhupa hai, aur uraan ka waqt *subah ka hai.',
+'راکٹ کی گھڑی چل پڑی، دس گھنٹے باقی ہیں۔|rocket ki *gharri chal pari, *das ghantay baqi hain.',
+'راکٹ اڑ گیا، اور جاسوس دیکھتے رہ گئے! تم اسے کہاں بھیجتے؟|rocket *ur gaya, aur jasoos dekhtay reh gaye! tum usay *kahan bhejtay?',
+'Ghar ka bana rocket aur us ke peechay jasooson ki poori team.')
+add('dost','fauji','lakdi barf pathar','Dost Ke Liye Khud Ko Khatre Mein Daal Diya 🤝',
+'تمہارا دوست بھاگ سکے، اس لیے تم فوجیوں کو اپنے پیچھے لگا لیتے ہو۔|tumhara *dost bhaag sakay, is liye tum faujiyon ko apne *peechay laga letay ho.',
+'اب تم {0} میں ہو، اور دوست کو سرحد تک پہنچنے میں ایک رات لگے گی۔|ab tum {1} mein ho, aur dost ko *sarhad tak pohanchnay mein *aik raat lagay gi.',
+'دور سے سیٹی کی آواز آئی، یہ تو دوست کا اشارہ ہے!|door se *seeti ki awaaz aayi, yeh to *dost ka ishara hai!',
+'دوست ناشتہ لے کر پہلے سے کھڑا تھا! ایسا دوست کون ہے؟ نام لکھو۔|dost *nashta le kar pehle se khara tha! aisa dost *kaun hai? naam likho.',
+'Asli dosti ki aik lambi aur khatarnak raat.')
+add('dawai','daku','ret barf patte','Ammi Ki Dawai Dakuon Se Bachani Hai 💊',
+'امی کی دوائی تمہارے بستے میں ہے، اور راستے میں ڈاکو کھڑے ہیں۔|ammi ki *dawai tumhare bastay mein hai, aur raastay mein *daku kharay hain.',
+'تم {0} میں چھپ کر ان کے جانے کا انتظار کرتے ہو۔|tum {1} mein *chhup kar un ke jane ka *intezar kartay ho.',
+'بستہ کھولا، دوائی ٹھیک ہے، اور امی کی چٹھی بھی، بیٹا دھیان سے آنا۔|basta khola, dawai *theek hai, aur ammi ki *chitthi bhi, beta dhyan se aana.',
+'دوائی وقت پر پہنچ گئی! امی کے لیے ایک دل بھیجو۔|dawai *waqt par pohanch gayi! *ammi ke liye aik dil bhejo.',
+'Ammi ki dawai, andheri raat aur raasta rokay daku.')
+add('chai','fauji','bhoosa lakdi kapas','Fauji Camp Ki Aakhri Chai Pee Li! ☕😂',
+'تم نے غلطی سے فوجیوں کی آخری چائے پی لی ہے۔|tum ne *ghalti se faujiyon ki aakhri *chai pee li hai.',
+'اب پورا کیمپ غصے میں ہے، اور تم {0} میں کپ پکڑے بیٹھے ہو۔|ab poora *camp ghussay mein hai, aur tum {1} mein *cup pakray baithay ho.',
+'کپ ابھی تک گرم ہے، اور خوشبو باہر جا رہی ہے، مصیبت!|cup abhi tak *garam hai, aur *khushboo bahar ja rahi hai, museebat!',
+'تم نے سب کے لیے نئی چائے بنائی، اور معاملہ ختم! دن میں کتنی چائے پیتے ہو؟|tum ne sab ke liye *nayi chai banayi, aur mamla khatam! din mein *kitni chai peetay ho?',
+'Aik cup chai aur poora camp dushman ban gaya.')
+add('result','pehredar','kapas patte koyla','Result Card Chhupane Ka Sab Se Bara Plan 📄😨',
+'رزلٹ کارڈ تمہارے ہاتھ میں ہے، اور اسکول کے پہرےدار ڈھونڈ رہے ہیں۔|*result card tumhare haath mein hai, aur school ke *pehredar dhoond rahay hain.',
+'تمہیں لگتا ہے تم فیل ہو، اس لیے {0} میں چھپ گئے۔|tumhein lagta hai tum *fail ho, is liye {1} mein *chhup gaye.',
+'ہمت کر کے کارڈ کھولا، مگر اندھیرے میں نمبر نظر نہیں آ رہے۔|himmat kar ke card *khola, magar andheray mein *number nazar nahi aa rahay.',
+'تم تو پہلی پوزیشن پر تھے! پہرےدار ٹرافی دینے آئے تھے۔ تمہارے نمبر کتنے تھے؟|tum to *pehli position par thay! pehredar *trophy dene aaye thay. tumhare number kitnay thay?',
+'Result se bhaagne wala larka aur aik bara surprise.')
+add('sher','shikari','ret pathar lakdi','Sher Ka Bacha Mere Saath Chhupa Hai! 🦁',
+'شیر کا بچہ تمہارے ساتھ ہے، اور شکاری اس کی قیمت لگا چکے ہیں۔|*sher ka bacha tumhare sath hai, aur shikari us ki *qeemat laga chukay hain.',
+'تم دونوں {0} میں ہو، اور ماں شیرنی صبح تک ہی پہنچے گی۔|tum dono {1} mein ho, aur maa *sherni subah tak hi *pohanchay gi.',
+'ننھے شیر کو نیند میں خراٹے آتے ہیں، یہ نہیں بتایا تھا کسی نے۔|nannhay sher ko neend mein *kharratay aatay hain, yeh *nahi bataya tha kisi ne.',
+'شیرنی آئی، اور شکاری ایسے بھاگے کہ جوتے بھی چھوڑ گئے! تم رکتے یا بھاگتے؟|sherni aayi, aur shikari aisay *bhaagay ke jootay bhi chhor gaye! tum *ruktay ya bhagtay?',
+'Sher ka bacha, shikari, aur maa ka intezar.')
+add('paise','jasoos','kapas koyla bhoosa','Yeh Bag Kis Ka Hai? Jasoos Peeche Hain 💼',
+'سڑک پر ایک بیگ ملا، اور اچانک جاسوس تمہارے پیچھے لگ گئے۔|sarak par aik *bag mila, aur achanak *jasoos tumhare peechay lag gaye.',
+'تم {0} میں چھپ کر سوچتے ہو، اسے کھولیں یا نہیں؟|tum {1} mein chhup kar *sochtay ho, usay *kholein ya nahi?',
+'بیگ کے اندر سے ٹک ٹک کی آواز آ رہی ہے۔|bag ke andar se *tick tick ki *awaaz aa rahi hai.',
+'اندر دادا جی کی پرانی گھڑی تھی، تم نے واپس کر دی! تم بیگ کھولتے؟|andar *dada ji ki purani gharri thi, tum ne *wapas kar di! tum bag kholtay?',
+'Sarak par mila aik bag, tick tick ki awaaz aur peechay jasoos.')
+add('shaadi','pehredar','kapas lakdi patte','Bin Bulaye Shaadi Mein Biryani Kha Li! 🍗😂',
+'تم بغیر دعوت شادی میں گھسے، اور بریانی کی تیسری پلیٹ پر پکڑے گئے۔|tum baghair dawat *shaadi mein ghusay, aur biryani ki *teesri plate par pakray gaye.',
+'پہرےدار پیچھے بھاگے، اور تم پلیٹ سمیت {0} میں گھس گئے۔|pehredar peechay bhaagay, aur tum *plate samait {1} mein *ghus gaye.',
+'باہر اعلان ہوا، جس کے پاس پلیٹ ہے وہ سامنے آ جائے۔|bahar *elaan hua, jis ke paas plate hai woh *samnay aa jaye.',
+'دلہا تمہارا کلاس فیلو نکلا، اور بریانی پیک بھی کروا دی! کتنی پلیٹ کھاتے ہو؟|dulha tumhara *class fellow nikla, aur biryani *pack bhi karwa di! kitni plate khatay ho?',
+'Bin bulaya mehman, teesri plate aur gussay walay pehredar.')
+add('kitab','sipahi','pathar koyla lakdi','Woh Kitab Jo Badshah Jalana Chahta Tha 📖',
+'بادشاہ ایک کتاب جلانا چاہتا ہے، اور وہ آخری کتاب تمہارے پاس ہے۔|badshah aik *kitab jalana chahta hai, aur woh *aakhri kitab tumhare paas hai.',
+'تم {0} میں بیٹھ کر اسے رات بھر میں یاد کرنا چاہتے ہو۔|tum {1} mein baith kar usay *raat bhar mein *yaad karna chahtay ho.',
+'آدھی کتاب یاد ہو گئی، اور چراغ کا تیل کم ہو رہا ہے۔|*aadhi kitab yaad ho gayi, aur *chiragh ka tel kam ho raha hai.',
+'کتاب اب تمہارے دماغ میں ہے، کوئی نہیں جلا سکتا! تمہاری پسندیدہ کتاب کون سی ہے؟|kitab ab tumhare *dimagh mein hai, koi nahi *jala sakta! tumhari pasandeeda kitab kaun si hai?',
+'Aakhri kitab bachane ke liye aik raat ka waqt.')
+add('patang','fauji','patte kapas ret','Meri Patang Fauji Ilaqay Mein Gir Gayi! 🪁',
+'تمہاری پتنگ فوجی علاقے میں گر گئی، اور تم دیوار پھلانگ گئے۔|tumhari *patang fauji ilaqay mein gir gayi, aur tum *deewar phalang gaye.',
+'سائرن بجا، اور تم پتنگ لے کر {0} میں گھس گئے۔|*siren baja, aur tum patang le kar {1} mein *ghus gaye.',
+'پتنگ پر کسی نے پیغام لکھا ہے، شاباش، اب نکل کر دکھاؤ۔|patang par kisi ne *paigham likha hai, shabash, ab *nikal kar dikhao.',
+'پتنگ بھی بچ گئی، اور تم بھی! تمہاری پتنگ کا رنگ کیا ہوتا؟|*patang bhi bach gayi, aur tum bhi! tumhari patang ka *rang kya hota?',
+'Aik patang, aik deewar, aur siren ki awaaz.')
+add('robot-dost','robot','barf kapas ret','Robot Fauj Ke Beech Mera Aik Robot Dost 🤖❤️',
+'ایک چھوٹا روبوٹ تمہارا دوست ہے، اور بڑے روبوٹ اسے توڑنا چاہتے ہیں۔|aik *chhota robot tumhara dost hai, aur baray robot usay *torna chahtay hain.',
+'تم اسے لے کر {0} میں آ گئے، اس کی بیٹری صرف صبح تک ہے۔|tum usay le kar {1} mein aa gaye, us ki *battery sirf *subah tak hai.',
+'اس نے آہستہ سے کہا، بیٹری کم ہے، مگر میں ڈرا نہیں۔|us ne aahista se kaha, battery *kam hai, magar main *dara nahi.',
+'سورج نکلا، بیٹری بھر گئی، اور وہ مسکرا دیا! تم اس کا نام کیا رکھتے؟|sooraj nikla, battery *bhar gayi, aur woh *muskura diya! tum us ka naam kya rakhtay?',
+'Chhota robot, khatam hoti battery aur poori robot fauj.')
+add('aam','pehredar','patte bhoosa lakdi','Aam Ke Baagh Mein Aik Raat 🥭😅',
+'تم آم کے باغ میں گھسے، اور مالک نے سارے پہرےدار چھوڑ دیے۔|tum *aam ke baagh mein ghusay, aur malik ne saray *pehredar chhor diye.',
+'جیب میں تین آم ہیں، اور تم {0} میں پسینے سے بھیگے بیٹھے ہو۔|jaib mein *teen aam hain, aur tum {1} mein *paseenay se bheegay baithay ho.',
+'ایک آم کی خوشبو پھیل گئی، اور باہر سب سونگھنے لگے۔|aik aam ki *khushboo phail gayi, aur bahar sab *soonghnay lagay.',
+'تم نے آم واپس کیے، اور مالک نے پوری پیٹی دے دی! لنگڑا یا چونسہ؟|tum ne aam *wapas kiye, aur malik ne poori *peti de di! langra ya chaunsa?',
+'Teen aam, aik baagh aur bohat saray pehredar.')
+add('waqt','jasoos','pathar barf koyla','Main 100 Saal Aage Se Aaya Hoon! ⏳',
+'تم سو سال آگے کی دنیا سے آئے ہو، اور جاسوسوں کو پتا چل گیا۔|tum *sau saal aagay ki dunya se aaye ho, aur jasooson ko *pata chal gaya.',
+'واپسی کا دروازہ صبح کھلے گا، تب تک {0} تمہارا گھر ہے۔|wapsi ka *darwaza subah khulay ga, tab tak {1} tumhara *ghar hai.',
+'تمہاری گھڑی پر ابھی بھی اگلی صدی کی تاریخ چل رہی ہے۔|tumhari *gharri par abhi bhi *agli sadi ki tareekh chal rahi hai.',
+'دروازہ کھل گیا، اور تم گھر واپس! تم کس سال میں جانا چاہو گے؟|darwaza *khul gaya, aur tum ghar wapas! tum *kis saal mein jana chaho gay?',
+'Agli sadi ka larka aur aaj ke jasoos.')
+add('nani','daku','bhoosa barf kapas','Nani Ka Sandooq Aur Daku 👵🔐',
+'نانی کا صندوق تمہارے حوالے ہے، اور ڈاکو دروازہ توڑ چکے ہیں۔|*nani ka sandooq tumhare hawalay hai, aur daku darwaza *tor chukay hain.',
+'تم صندوق گھسیٹ کر {0} میں لے آئے، نانی نے کہا تھا، کھولنا مت۔|tum sandooq *ghaseet kar {1} mein le aaye, nani ne kaha tha, *kholna mat.',
+'صندوق بہت ہلکا ہے، اندر سونا تو ہو نہیں سکتا۔|sandooq bohat *halka hai, andar *sona to ho nahi sakta.',
+'اندر تمہارے بچپن کی تصویریں تھیں! نانی کے لیے کمنٹ میں دعا لکھو۔|andar tumhare *bachpan ki tasveerein thin! *nani ke liye comment mein dua likho.',
+'Nani ka raaz bhara sandooq aur darwaza tortay daku.')
+add('ustad','sipahi','ret lakdi bhoosa','Ustad Ne Kaha: Aik Raat Bach Kar Dikhao 🥷',
+'استاد نے کہا، سب سے بڑا سبق آج رات ملے گا۔|ustad ne kaha, sab se bara *sabaq aaj *raat milay ga.',
+'سو سپاہی ڈھونڈیں گے، اور تمہارے پاس صرف {0} اور دماغ ہے۔|sau *sipahi dhoondein gay, aur tumhare paas sirf {1} aur *dimagh hai.',
+'استاد کی بات یاد آئی، گھبراہٹ سب سے بڑا دشمن ہے۔|ustad ki baat *yaad aayi, *ghabrahat sab se bara dushman hai.',
+'سو سپاہیوں میں ایک خود استاد تھا! تمہیں سب سے اچھا سبق کس نے دیا؟|sau sipahiyon mein aik khud *ustad tha! tumhein sab se acha *sabaq kis ne diya?',
+'Ustad ka sab se mushkil imtihan, sirf aik raat ka.')
+add('billi','robot','koyla bhoosa patte','Billi Wapas Lene Robot Factory Mein Ghus Gaya 🐈',
+'تمہاری بلی روبوٹوں کی فیکٹری میں چلی گئی، اور تم پیچھے گئے۔|tumhari *billi roboton ki factory mein chali gayi, aur tum *peechay gaye.',
+'بلی مل گئی، مگر اب تم دونوں {0} میں پھنسے ہو۔|billi *mil gayi, magar ab tum dono {1} mein *phansay ho.',
+'بلی آرام سے سو رہی ہے، جیسے یہ سب اسی کا پلان تھا۔|billi *aaram se so rahi hai, jaise yeh sab *isi ka plan tha.',
+'روبوٹ بلی کے دوست نکلے! تمہارے گھر بلی ہے یا نہیں؟|robot billi ke *dost niklay! tumhare ghar *billi hai ya nahi?',
+'Aik nidar billi, roboton ki factory aur aik pareshan malik.')
+add('reporter','fauji','koyla pathar ret','Reporter Ne Woh Dekh Liya Jo Nahi Dekhna Tha 🎥',
+'تم رپورٹر ہو، اور تمہارے کیمرے میں ایک خفیہ گاڑی آ گئی۔|tum *reporter ho, aur tumhare camera mein aik *khufia gaari aa gayi.',
+'فوجی کیمرا مانگ رہے ہیں، اور تم {0} میں ویڈیو بچا رہے ہو۔|fauji *camera maang rahay hain, aur tum {1} mein *video bacha rahay ho.',
+'ویڈیو دوبارہ چلائی، گاڑی پر تو سالگرہ مبارک لکھا ہے!|video *dobara chalayi, gaari par to *saalgirah mubarak likha hai!',
+'یہ جنرل صاحب کی سرپرائز پارٹی تھی! کیا تم ویڈیو چلا دیتے؟|yeh general sahab ki *surprise party thi! kya tum video *chala detay?',
+'Khufia gaari ka raaz jo sab ko hansa day.')
+add('beej','sipahi','ret patte pathar','Dunya Ka Aakhri Beej Mere Haath Mein 🌱',
+'دنیا کا آخری بیج تمہاری مٹھی میں ہے، اور سپاہی اسے چاہتے ہیں۔|dunya ka aakhri *beej tumhari mutthi mein hai, aur *sipahi usay chahtay hain.',
+'تم {0} میں چھپے ہو، بیج کو صبح کی دھوپ چاہیے۔|tum {1} mein *chhupay ho, beej ko subah ki *dhoop chahiye.',
+'مٹھی کھولی، بیج سے ایک ننھا پتا نکل آیا ہے۔|mutthi *kholi, beej se aik nannha *patta nikal aaya hai.',
+'اب وہاں پورا باغ ہے! تم پہلا درخت کون سا لگاتے؟|ab wahan poora *baagh hai! tum pehla *darakht kaun sa lagatay?',
+'Aakhri beej, aik mutthi aur subah ki dhoop.')
+add('mobile','daku','lakdi kapas barf','1% Battery Aur Peeche Daku! 📱😱',
+'موبائل میں صرف ایک فیصد بیٹری ہے، اور ڈاکو قریب آ رہے ہیں۔|mobile mein sirf *aik feesad battery hai, aur *daku qareeb aa rahay hain.',
+'ایک ہی میسج جا سکتا ہے، تم {0} میں بیٹھ کر سوچ رہے ہو۔|aik hi *message ja sakta hai, tum {1} mein baith kar *soch rahay ho.',
+'میسج بھیج دیا، اور اسی لمحے فون بند ہو گیا۔|message *bhej diya, aur isi lamhay phone *band ho gaya.',
+'میسج امی کو گیا تھا، اور پورا محلہ پہنچ گیا! تم کس کو بھیجتے؟|message *ammi ko gaya tha, aur poora *mohalla pohanch gaya! tum kis ko bhejtay?',
+'Aik feesad battery, aik message aur poora mohalla.')
+add('ghora','sipahi','bhoosa ret barf','Badshah Ka Ghora Azaad Kar Diya! 🐎',
+'تم نے بادشاہ کا زخمی گھوڑا رات کو آزاد کر دیا۔|tum ne badshah ka zakhmi *ghora raat ko *azaad kar diya.',
+'سپاہی غصے میں ہیں، اور تم {0} میں چھپے ہو۔|sipahi *ghussay mein hain, aur tum {1} mein *chhupay ho.',
+'دور سے ٹاپوں کی آواز آ رہی ہے، کیا وہ واپس آ گیا؟|door se *taapon ki awaaz aa rahi hai, kya woh *wapas aa gaya?',
+'گھوڑا خود تمہیں لینے آیا تھا! نیکی کا بدلہ ملا یا نہیں؟|ghora *khud tumhein lene aaya tha! *neki ka badla mila ya nahi?',
+'Zakhmi ghoray ki azaadi aur us ka shukriya.')
+add('game','robot','pathar kapas bhoosa','Video Game Ke Andar Phans Gaya! Last Life 🎮',
+'تم ویڈیو گیم کے اندر پھنس گئے ہو، اور یہ آخری لائف ہے۔|tum *video game ke andar phans gaye ho, aur yeh *aakhri life hai.',
+'روبوٹ دشمن ہیں، اور {0} اس لیول کی واحد چھپنے کی جگہ ہے۔|robot *dushman hain, aur {1} is *level ki wahid chhupnay ki jagah hai.',
+'آسمان پر لکھا آیا، آدھا لیول مکمل، اب مشکل بڑھے گی۔|aasman par likha aaya, *aadha level mukammal, ab *mushkil barhay gi.',
+'لیول پورا، اور امی نے بجلی بند کر دی! تم کون سی گیم کھیلتے ہو؟|level *poora, aur ammi ne *bijli band kar di! tum kaun si game kheltay ho?',
+'Game ke andar aakhri life aur asli khatra.')
+add('andha-kunwan','shikari','patte lakdi koyla','Jungle Mein Raasta Bhool Gaya, Peeche Shikari 🌲',
+'جنگل میں راستہ بھول گئے، اور شکاری تمہیں ہرن سمجھ رہے ہیں۔|*jungle mein raasta bhool gaye, aur shikari tumhein *hiran samajh rahay hain.',
+'آواز دو گے تو تیر آئے گا، اس لیے {0} میں چپ بیٹھے ہو۔|*awaaz do gay to teer aaye ga, is liye {1} mein *chup baithay ho.',
+'اوپر الو بیٹھا ہے، اور وہ سب کچھ دیکھ رہا ہے۔|upar *ullu baitha hai, aur woh *sab kuch dekh raha hai.',
+'شکاری معافی مانگ کر گھر تک چھوڑ گئے! تم کبھی راستہ بھولے ہو؟|shikari *maafi maang kar ghar tak chhor gaye! tum kabhi *raasta bhoolay ho?',
+'Ghanay jungle mein aik ghalat fehmi aur lambi raat.')

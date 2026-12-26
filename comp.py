@@ -41,12 +41,13 @@ for i,s in enumerate(S['scenes']):
     if i: put(fx,whoosh(),a-.2,.5)
     for n,u in s.get('sfx',[]): put(fx,G[n](),a+u*s['dur'],.6)
     a+=s['dur']
-b=60/100/2;end=sum(s['dur'] for s in S['scenes'][:-2])  # minor pulse, bright at the win
+sd=int(S.get('seed',1));q=2**([0,-2,3,1,-4,2][sd%6]/12);b=60/[100,92,108,96,112][sd%5]/2;V=sd%3;end=sum(s['dur'] for s in S['scenes'][:-2])  # minor pulse, bright at the win
 for k in range(int(N/SR/b)):
     t0=k*b;w=t0>end;c=((131,165,196),(147,185,220))[k//16%2] if w else ((110,131,165),(110,131,165),(87,110,131),(98,123,147))[k//16%4]
+    c=[f*q for f in c]
     t=T(.3);put(mu,np.tanh(2*np.sin(2*np.pi*c[0]/2*t))*np.exp(-t*9)*(1.3 if k%4==0 else .7),t0)
     if k%2: t=T(.05);put(mu,np.diff(R.normal(size=len(t)),prepend=0)*np.exp(-t*90)*.3,t0)
-    if k%8 in(0,3,6): t=T(.6);f=c[(k//3)%3]*2;put(mu,(np.sin(2*np.pi*f*t)+.3*np.sin(6*np.pi*f*t))*np.exp(-t*6)*.8,t0)
+    if k%8 in((0,3,6),(0,4,7),(2,3,6))[V]: t=T(.6);f=c[(k//(3,4,2)[V])%3]*2;put(mu,(np.sin(2*np.pi*f*t)+.3*np.sin(6*np.pi*f*t))*np.exp(-t*6)*.8,t0)
 m=(v/max(1e-6,abs(v).max())*.9+fx*.42+mu*.085)[:N];m[-SR//4:]*=np.linspace(1,0,SR//4)
 m.astype(np.float32).tofile(f'{O}/a.raw')
 subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',f'{sys.argv[2]}/%05d.jpg','-f','f32le','-ar',str(SR),'-ac','1','-i',f'{O}/a.raw','-af','loudnorm=I=-14:TP=-1.2','-ar','48000','-c:v','libx264','-preset','medium','-crf','23','-maxrate','9M','-bufsize','18M','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest','-movflags','+faststart',sys.argv[3]],check=True)
