@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:P;src:url(/Poppins.ttf)}body{margin:0}</style>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import {makeWorld,W,H} from '/engine.js';
+const E=await (await fetch(new URLSearchParams(location.search).get('s'))).json();await document.fonts.load('900 70px P');
+const K=makeWorld(E),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+let a=0;const st=E.scenes.map(s=>{const r=a;a+=s.dur;return r});
+const vg=x.createRadialGradient(W/2,H*.45,H*.3,W/2,H*.5,H*.68);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(10,5,0,.5)');
+// caption chunks: up to 3 words; *word = yellow
+E.scenes.forEach(s=>{s.ch=[];let cur=[];for(const w of s.words){const L=[...cur,w].map(v=>v[2]).join(' ').length;if(cur.length&&(cur.length>=3||L>19||/[?,.!]$/.test(cur.at(-1)[2]))){s.ch.push(cur);cur=[]}cur.push(w)}s.ch.push(cur)});
+window.total=a;window.shot=(t,q=.92)=>{let i=st.length-1;while(i&&t<st[i])i--;const s=E.scenes[i],l=t-st[i];K.frame(i,Math.min(1,l/s.dur),t,l);x.drawImage(K.canvas,0,0);x.fillStyle=vg;x.fillRect(0,0,W,H);
+ let g=null;for(const y of s.ch)if(l>=y[0][0]-.05)g=y;
+ if(g){const z=Math.min(1,.88+(l-g[0][0]+.05)*1.5),ws=g.map(w=>({y:w[2][0]=='*',t:w[2].replace(/[*,.]/g,'')}));x.save();x.translate(W/2,H*.765);x.scale(z,z);x.font='900 70px P';x.textBaseline='middle';x.lineJoin='round';const sp=20;let tw=ws.reduce((n,w)=>n+x.measureText(w.t).width,0)+sp*(ws.length-1);const m=Math.min(1,940/tw);x.scale(m,m);x.shadowColor='rgba(0,0,0,.6)';
+  for(const pass of[0,1]){let px=-tw/2;for(const w of ws){if(pass){x.shadowBlur=0;x.fillStyle=w.y?'#ffc92e':'#fff';x.fillText(w.t,px,0)}else{x.shadowBlur=14;x.lineWidth=17;x.strokeStyle='#120c08';x.strokeText(w.t,px,3)}px+=x.measureText(w.t).width+sp}}x.restore()}
+ return c.toDataURL('image/jpeg',q)};window.ready=1;
+</script>
