@@ -1,0 +1,21 @@
+{
+ "id": "0008-sher",
+ "title": "Sher Ka Bacha Mere Saath Chhupa Hai! 🦁",
+ "caption": "Sher ka bacha, shikari, aur maa ka intezar. Tum hote to kya karte? Comment mein batao! (Yeh sirf animated kahani hai.)",
+ "hashtags": [
+  "#shorts",
+  "#kahani",
+  "#3danimation",
+  "#jungle",
+  "#urdustory",
+  "#hindi"
+ ],
+ "sources": [],
+ "sig": "sher>ret>hook,settle,t_spear,f_spear,t_air,f_air,t_sound,f_sound,t_drone,f_drone,t_pipe,f_pipe,mid,t_digger,f_pit,tunnel,e_khema,cta",
+ "duration": 68.57,
+ "video": "https://github.com/hamzakhalil7271/dhoond-ke-dikhao-shorts/releases/download/0008-sher/0008-sher.mp4",
+ "video_sha256": "2e10b937418e3cbdcbe12a24e62a5345b57d06183cab46aaa41975cf0fc3455a",
+ "cover": "https://github.com/hamzakhalil7271/dhoond-ke-dikhao-shorts/releases/download/0008-sher/0008-sher-cover.jpg",
+ "cover_sha256": "dc067272fa4b6405b0e43cb4f39e63cfe57e3eef902a366a1e0d9b711d351ac5",
+ "created": 1798527942
+}
