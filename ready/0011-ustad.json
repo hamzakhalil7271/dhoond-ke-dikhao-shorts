@@ -1,0 +1,21 @@
+{
+ "id": "0011-ustad",
+ "title": "Ustad Ne Kaha: Aik Raat Bach Kar Dikhao 🥷",
+ "caption": "Ustad ka sab se mushkil imtihan, sirf aik raat ka. Tum hote to kya karte? Comment mein batao! (Yeh sirf animated kahani hai.)",
+ "hashtags": [
+  "#shorts",
+  "#kahani",
+  "#3danimation",
+  "#badshah",
+  "#urdustory",
+  "#hindi"
+ ],
+ "sources": [],
+ "sig": "ustad>ret>c_sound,hook,settle,t_roof,f_box,t_dark,f_lamp,t_dog,f_dog,t_smoke,f_pit,calm,t_flood,f_flood,tunnel,e_wardi,cta",
+ "duration": 65.6,
+ "video": "https://github.com/hamzakhalil7271/dhoond-ke-dikhao-shorts/releases/download/0011-ustad/0011-ustad.mp4",
+ "video_sha256": "52dec46e709c19889e1c6920f183bb2d054d0d52db41b98c3413576f2afd9aeb",
+ "cover": "https://github.com/hamzakhalil7271/dhoond-ke-dikhao-shorts/releases/download/0011-ustad/0011-ustad-cover.jpg",
+ "cover_sha256": "fd6b41edd3f92e092b0da1b193397e0c9e71e80b23373909651818fe9891aadf",
+ "created": 1798773679
+}
